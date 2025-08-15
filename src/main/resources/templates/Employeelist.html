@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Employee List</title>
+</head>
+<body>
+<th:block th:insert="nabar.html"></th:block>
+<div class="container-fluid  bg-primary text-centre text-white">
+<div class="card">
+
+<div class="card -header bg-primary text-centre text-white">
+
+<h5>Employee List</h5>
+</div>
+
+<div class="card-body">
+
+<table class="table table-striped">
+<thead>
+<tr>
+<th> First Name</th>
+<th> Last Head</th>
+<th> DOB </th>
+<th>Joined on</th>
+<th>Contact</th>
+<th>Email</th>
+<th>Salary</th>
+<th>Post</th>
+</tr>
+</thead>
+
+
+<tbody>
+<tr th:each="e : ${elist}">
+<td>[[${e.fname}]]</td>
+<td>[[${e.lname}]]</td>
+<td>[[${e.dob}]]</td>
+<td>[[${e.joindate}]]</td>
+<td>[[${e.phone}]]</td>
+<td>[[${e.email}]]</td>
+<td>[[${e.salary}]]</td>
+<td>[[${e.post}]]</td>
+
+<td>
+<a th:href="@{/emp/delete(id=${e.id})}"><input type="submit"   value="delete" class="btn btn-danger"></a>
+<a th:href="@{/emp/upd(id=${e.id})}"><input type="submit"  value="update" class="btn btn-success"></a>
+<a th:href="@{/view(id=${e.id})}"><input type="submit" value="view" class="btn btn-success"></a>
+
+
+</td>
+
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<div class=card-footer bg-warning  text-centre>@Copyright2025ST</div>
+</div>
+
+
+
+</div>
+
+
+
+</body>
+</html>

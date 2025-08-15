@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymelaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Contact</title>
+</head>
+<body>
+<th:block th:insert="nabar.html"></th:block>
+<div class="container-fluid">
+<div class="card">
+<div class="card-header  bg-primary  text-centre text-white">
+<h5>Contact Form</h5>
+</div>
+<div class="card-body">
+<form action="/contact" method="post">
+           <div class="row p-2">
+          <div class="coln-4">To Email</div>
+           <div class="coln-6">
+             <input type="text" name="toEmail" class="form-control"></div>
+
+</div>
+<div class="row p-2">
+          <div class="coln-4">Subject</div>
+           <div class="coln-6">
+             <input type="text" name="subject" class="form-control"></div>
+
+</div>
+<div class="row p-2">
+          <div class="coln-4">Message</div>
+           <div class="coln-6">
+             <textarea  name="message" rows="10" class="form-control"></textarea></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4"></div>
+           <div class="coln-6">
+             <input type="submit" value="Send" class="btn btn-success"></div>
+</div>
+
+</form>
+</div>
+
+
+<div class="card-footer bg-warning text-centre text-white">@Copyright-2025ST</div>
+
+</div>
+
+
+
+
+</div>
+</body>
+</html>

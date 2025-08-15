@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<th:block th:insert="nabar.html"></th:block>
+<div class="container-fluid">
+<div class="card">
+<div class="card-header  bg-primary  text-centre text-white">
+<h5>Image Upload</h5>
+</div>
+<div class="card-body">
+<form action="/upload" method="post" enctype="Multipart/form-data">
+           <div class="row p-2">
+          <div class="coln-4">File</div>
+           <div class="coln-6">
+             <input type="File" name="image" class="form-control"></div>
+
+</div>
+
+<div class="row p-2">
+          <div class="coln-4"></div>
+           <div class="coln-6">
+             <input type="submit" value="Upload" class="btn btn-success"></div>
+</div>
+[[${message}]]
+</form>
+</div>
+
+
+<div class="card-footer bg-warning text-centre text-white">@Copyright-2025ST</div>
+
+</div>
+
+
+
+
+</div>
+
+</body>
+</html>

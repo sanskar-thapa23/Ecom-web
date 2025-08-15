@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Department List</title>
+ 
+</head>
+<body>
+<th:block th:insert="nabar.html"></th:block>
+<div class="container-fluid  bg-primary text-centre text-white">
+<div class="card">
+
+<div class="card -header bg-primary text-centre text-white">
+
+<h5>Department List</h5>
+</div>
+
+<div class="card-body">
+
+<table class="table table-striped">
+<thead>
+<tr>
+<th> Department Name</th>
+<th> Department Head</th>
+<th> Department phone</th>
+</tr>
+</thead>
+
+
+<tbody>
+<tr th:each="d : ${dlist}">
+<td>[[${d.name}]]</td>
+<td>[[${d.head}]]</td>
+<td>[[${d.phone}]]</td>
+
+<td>
+<a th:href="@{/dept/delete(id=${d.depid})}"><input type="submit"   value="delete" class="btn btn-danger"></a>
+<a th:href="@{/dept/upd(id=${d.depid})}"><input type="submit"  value="update" class="btn btn-success"></a>
+
+
+</td>
+
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<div class=card-footer bg-warning  text-centre>@Copyright2025ST</div>
+</div>
+
+
+
+</div>
+</body>
+</html>

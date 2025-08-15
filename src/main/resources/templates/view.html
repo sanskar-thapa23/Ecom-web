@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>view form</title>
+</head>
+<body>
+<th:block th:insert="nabar.html"></th:block>
+<div class="container-fluid">
+<div class="card">
+<div class="card-header  bg-primary  text-centre text-white">
+<h5>Employee Details</h5>
+</div>
+<div class="card-body">
+<form action="/view" method="post" th:object="${emodel}">
+           <div class="row p-2">
+          <div class="coln-4">First Name</div>
+           <div class="coln-6">
+             <span th:text=*{fname} class="form-control"></span>
+             </div>
+
+</div>
+<div class="row p-2">
+          <div class="coln-4">Last Name</div>
+           <div class="coln-6">
+             <span th:text=*{lname} class="form-control"></span></div>
+
+</div>
+<div class="row p-2">
+          <div class="coln-4">Gender</div>
+           <div class="coln-6">
+             <input type="radio" value="male" disabled
+             th:checked="*{gender}=='male'">Male
+              <input type="radio"  value="female" disabled
+              th:checked="*{gender}=='female'">Female</div>
+
+</div>
+<div class="row p-2">
+          <div class="coln-4">Employee Phone</div>
+           <div class="coln-6">
+         <span th:text=*{phone} class="form-control"></span></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4">Employee Email</div>
+           <div class="coln-6">
+          <span th:text=*{email} class="form-control"></span></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4">Date Of Birth</div>
+           <div class="coln-6">
+           <span th:text=*{dob} class="form-control"></span></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4">Date Of joining</div>
+           <div class="coln-6">
+           <span th:text=*{joindate} class="form-control"></span></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4">Company</div>
+           <div class="coln-6">
+           <span th:text=*{company} class="form-control"></span></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4"> Employee Post</div>
+           <div class="coln-6">
+            <span th:text=*{post} class="form-control"></span></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4">Departments</div>
+           <div class="coln-6">
+             <select th:field="*{department}" class="form-control">
+             <option value="" disabled>Select</option>
+             <option th:each="d : ${dlist}" th:value="${d.depid}" disabled>[[${d.name}]] </option>
+             
+             </select>
+            </div>
+       </div>
+
+<div class="row p-2">
+          <div class="coln-4"> Employee's Salary</div>
+           <div class="coln-6">
+            <span th:text=*{salary} class="form-control"></span></div>
+            </div>
+<div class="row p-2">
+          <div class="coln-4"> Country</div>
+           <div class="coln-6">
+             <span th:text=*{address.country} class="form-control"></span></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4"> City</div>
+           <div class="coln-6">
+             <span th:text=*{address.city} class="form-control"></span></div>
+</div>
+<div class="row p-2">
+          <div class="coln-4">State</div>
+           <div class="coln-6">
+             <select name="address.state" class="form-control">
+             <option th:value="*{address.state}"></option>
+             </select>
+             </div>
+</div>
+<div class="row p-2">
+          <div class="coln-4"> Zipcode</div>
+           <div class="coln-6">
+             <span th:text=*{address.zipcode} class="form-control"></span></div>
+             </div>
+<div class="row p-2">
+          <div class="coln-4"> Projects</div>
+           <div class="coln-6">
+             <input type="checkbox" name="projects" value="project1">Project1
+             <input type="checkbox" name="projects" value="project2">Project2
+             <input type="checkbox" name="projects" value="project3">Project3
+            <input type="checkbox" name="projects" value="project4">Project4
+            <input type="checkbox" name="projects" value="project5">Project5
+             </div>
+</div>
+<div class="row p-2">
+          <div class="coln-4"></div>
+           <div class="coln-6">
+             <input type="submit" value="back" class="btn btn-success"></div>
+</div>
+<input type="hidden" th:field="*{id}">
+<input type="hidden" th:field="*{address.id}">
+
+</form>
+</div>
+</div>
+<div class="card-footer bg-warning text-center text-white">@Copyright-2025ST</div>
+
+</div>
+
+</body>
+</html>

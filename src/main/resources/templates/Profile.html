@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+</head>
+<body>
+<th:block th:insert="nabar.html"></th:block>
+<div class="container-fluid">
+<div class="card">
+<div class="card-header  bg-primary  text-centre text-white">
+<h5>Department Details</h5>
+</div>
+<div class="card-body">
+<form action="/profile" method="post">
+           <div class="row p-2">
+          <div class="coln-4">First Name </div>
+           <div class="coln-6">
+             <span th:text="${session.activeuser.fname}"></span></div>
+
+             </div>
+
+<div class="row p-2">
+          <div class="coln-4">Last Name </div>
+           <div class="coln-6">
+             <span th:text="${session.activeuser.lname}"></span>
+
+</div>
+
+
+</div>
+<div class="row p-2">
+          <div class="coln-4">UserName </div>
+           <div class="coln-6">
+             <span th:text="${session.activeuser.username}"></span>
+
+</div>
+
+</div>
+</form>
+
+
+
+
+<div class="card-footer bg-warning text-centre text-white">@Copyright-2025ST</div>
+
+</div>
+
+
+</div>
+
+</div>
+</body>
+</html>
